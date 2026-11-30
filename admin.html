@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>หลังบ้าน — ฐานข้อมูลวัสดุธรรมชาติ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<script src="config.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f4;--card:#fff;--ink:#1d2b26;--line:#cfd8d2;--g:#2f5d50}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--card:#1b2420;--ink:#e8eee9;--line:#34443d;--g:#5fa38e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px}
+h1{margin:0 0 4px}.sub{opacity:.7;margin:0 0 16px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+#msg{margin-top:12px;padding:10px;border-radius:10px;display:none}.ok{background:#dff3e4;color:#14532d}.er{background:#fde2e2;color:#7f1d1d}
+[hidden]{display:none!important}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<main>
+<h1>เพิ่มข้อมูลวัสดุ</h1>
+<p class="sub">ข้อมูลที่ส่งจะเข้าสถานะ “รออนุมัติ” และขึ้นเว็บหลังผู้ดูแลตรวจในชีต · <a href="./">กลับหน้าเว็บ</a></p>
+<form id="f">
+<label for="type">ต้องการเพิ่มอะไร</label>
+<select id="type">
+<option value="source">แหล่งชุมชน/วัตถุดิบ</option>
+<option value="variety">สายพันธุ์ (พร้อมคุณสมบัติ)</option>
+<option value="product">ผลิตภัณฑ์</option>
+<option value="newmat">เสนอวัสดุใหม่ที่ยังไม่มีในรายการ</option>
+</select>
+
+<div data-t="variety source product"><label for="mat">วัสดุ</label><select id="mat"></select></div>
+<div data-t="variety source"><label for="variety">สายพันธุ์</label><input id="variety" list="vl" autocomplete="off" placeholder="เลือกที่มีอยู่หรือพิมพ์ใหม่"><datalist id="vl"></datalist></div>
+<div data-t="variety"><label for="props">คุณสมบัติ</label><textarea id="props" rows="4" placeholder="1. ... 2. ..."></textarea></div>
+<div data-t="source"><label for="prov">จังหวัด</label><input id="prov" list="pl" autocomplete="off" placeholder="เช่น ปราจีนบุรี"><datalist id="pl"></datalist></div>
+<div data-t="source"><label for="src">ชื่อแหล่งชุมชน/วัตถุดิบ</label><input id="src"></div>
+<div data-t="source"><label for="contact">ช่องทางการติดต่อ</label><input id="contact" placeholder="เบอร์โทร / LINE / อีเมล"></div>
+<div data-t="product"><label for="prod">ผลิตภัณฑ์ (คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่)</label><textarea id="prod" rows="3"></textarea></div>
+<div data-t="product"><label for="img">ชื่อไฟล์ภาพ (ถ้ามี)</label><input id="img" placeholder="เช่น bamboo-products.jpg — อัปโหลดไฟล์เข้าโฟลเดอร์ images ใน GitHub"></div>
+<div data-t="newmat"><label for="nm">ชื่อวัสดุ</label><input id="nm"></div>
+<div data-t="newmat"><label for="note">หมายเหตุ (จังหวัด ผลิตภัณฑ์ ฯลฯ)</label><textarea id="note" rows="3"></textarea></div>
+
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="go" type="submit">ส่งข้อมูล</button>
+<div id="msg" role="status"></div>
+</form>
+</main>
+<script>
+const API=(window.APP_CONFIG||{}).API||"",$=id=>document.getElementById(id);
+let R={materials:[],provinceList:[]};
+const msg=(t,bad)=>{const m=$("msg");m.textContent=t;m.className=bad?"er":"ok";m.style.display="block"};
+const show=()=>document.querySelectorAll("[data-t]").forEach(e=>e.hidden=!e.dataset.t.split(" ").includes($("type").value));
+const vars=()=>{const m=R.materials.find(x=>x.name==$("mat").value);$("vl").innerHTML=(m?m.varieties:[]).map(v=>`<option value="${v.name}">`).join("")};
+$("type").onchange=show;$("mat").onchange=vars;show();
+(async()=>{
+ if(!API){msg("ยังไม่ได้ตั้งค่า API ในไฟล์ config.js",1);return}
+ try{R=await (await fetch(API)).json();
+  $("mat").innerHTML=R.materials.map(m=>`<option>${m.name}</option>`).join("");
+  $("pl").innerHTML=(R.provinceList||[]).map(p=>`<option value="${p}">`).join("");vars();
+ }catch(e){msg("โหลดรายการวัสดุไม่ได้ — ตรวจ URL ใน config.js",1)}
+})();
+$("f").onsubmit=async e=>{
+ e.preventDefault();$("go").disabled=true;
+ const d={type:$("type").value,material:$("mat").value,variety:$("variety").value,props:$("props").value,prov:$("prov").value,src:$("src").value,contact:$("contact").value,prod:$("prod").value,img:$("img").value,name:$("nm").value,note:$("note").value,website:$("website").value};
+ try{const r=await (await fetch(API,{method:"POST",body:JSON.stringify(d)})).json();
+  if(r.ok){msg("ส่งข้อมูลแล้ว สถานะ “รออนุมัติ” ขอบคุณครับ");["variety","props","prov","src","contact","prod","img","nm","note"].forEach(i=>$(i).value="")}
+  else msg(r.error||"ส่งไม่สำเร็จ",1);
+ }catch(x){msg("ส่งไม่สำเร็จ — ตรวจการเชื่อมต่อและ URL ใน config.js",1)}
+ $("go").disabled=false;
+};
+</script>
+</body>
+</html>

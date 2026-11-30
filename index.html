@@ -70,7 +70,9 @@ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 3%,transpar
 .vt button.on{background:#3d5666;color:#fff;border-color:#3d5666}
 @media(max-width:900px){.fb{grid-template-columns:repeat(2,1fr)}}
 .grid.ls{grid-template-columns:1fr}.grid.ls .card{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.grid.ls .card h3{margin:0}.grid.ls .ico{font-size:2rem}
+.gal{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.gal img{height:160px;border-radius:10px}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <section class="bn" id="bn"><img src="banner.jpg" alt="ฐานข้อมูลวัสดุธรรมชาติ"><input id="hq" placeholder="ค้นหาวัสดุธรรมชาติ" aria-label="ค้นหา"><button id="hgo" aria-label="ค้นหา"></button></section>
@@ -86,7 +88,7 @@ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 3%,transpar
 <label class="pick"><input type="checkbox" id="fData"> มีข้อมูลแล้ว</label>
 </div>
 <div class="vt"><button id="vg" class="on" aria-label="แบบตาราง">▦</button><button id="vl" aria-label="แบบรายการ">☰</button></div>
-<div class="count" id="count"></div>
+<div class="count" id="count">กำลังโหลดข้อมูล...</div>
 <div class="grid" id="grid"></div>
 </main>
 <dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button class="x" id="close" aria-label="ปิด">×</button></div><div class="db" id="dbody"></div></dialog>
@@ -103,13 +105,17 @@ varieties:[
 {name:"ไผ่ตง",props:["ลำต้น แข็งแรง เหนียว รับแรงดึงได้ดี น้ำหนักเบาเมื่อเทียบกับความแข็งแรง เหมาะกับงานก่อสร้าง เฟอร์นิเจอร์ และงานแปรรูป","กิ่งไผ่ ขนาดเล็กและแตกแขนง เหมาะสำหรับงานจักสาน งานประดิษฐ์ วัสดุรองรับ และเชื้อเพลิงชีวมวล","ใบไผ่ มีเส้นใยและสารอินทรีย์ เหมาะสำหรับอาหารสัตว์ ปุ๋ยหมัก วัสดุคลุมดิน และวัสดุชีวภาพ","หน่อไผ่ ความชื้นสูง เนื้ออ่อนและรับประทานได้ เหมาะสำหรับแปรรูปเป็นอาหาร"],
 src:[["ตะวันออก","ชลบุรี","สวนไผ่ตงลืมแล้ง พฤกษ์พัน อ.ศรีราชา","081-364-6131"],["ตะวันออก","ปราจีนบุรี","วิสาหกิจชุมชนเกษตรแปลงไผ่ลุ่ม อ.นาดี","098-884-035"],["ตะวันออก","ปราจีนบุรี","สวนคุณสอาด ใจเชื่อม อ.ประจันตคาม","086-839-2258"],["ตะวันออก","ปราจีนบุรี","ไผ่พญา บูรพา ปราจีนบุรี","087-614-2912"],["ตะวันออก","ปราจีนบุรี","บ้านสวนลุงผอม อ.ประจันตคาม","086-628-1919"]]},
 {name:"ไผ่ซางหม่น",props:[],src:[["เหนือ","แพร่","แปลงใหญ่ไผ่ ต.ผาบอก อ.ลอง","054-656-111"],["เหนือ","อุตรดิตถ์","สวนประดับพันธุ์ไม้ อ.เมืองอุตรดิตถ์","094-745-9628"],["เหนือ","น่าน","น่านหนานราชฟาร์ม อ.บ้านหลวง","096-513-5433"],["เหนือ","ลำปาง","แปลงไผ่ซางหม่น ต.วังเงิน อ.แม่ทะ",""],["เหนือ","ลำพูน","ภาสิทธิ์ฟาร์ม อ.เมืองลำพูน","080-241-9626"]]}]}};
-const mats=ALL.map(n=>({name:n,icon:ICON[n],br:BR.filter((_,i)=>inBranch(n,i)),d:DATA[n]||null}));
+async function main(){
+const API=(window.APP_CONFIG||{}).API||"";let R=null;
+if(API){try{R=await (await fetch(API)).json();if(!R.materials)R=null}catch(e){console.warn(e)}}
+const key=x=>String(x).toLowerCase().replace(/^\s*\d+\.\s*/,"").slice(0,5);
+const mats=R?R.materials.map(x=>{const br=BR.filter(b=>Object.keys(R.branches).some(k=>key(k)==key(b)&&R.branches[k].includes(x.name)));const has=x.varieties.length||x.products.length||x.provinces.length;return{name:x.name,icon:ICON[x.name]||"🌱",br,grp:x.grp,reg:new Set(x.regions),prov:new Set(x.provinces),d:has?{products:x.products,varieties:x.varieties,images:x.images}:null}}):ALL.map(n=>({name:n,icon:ICON[n],br:BR.filter((_,i)=>inBranch(n,i)),d:DATA[n]||null}));
 const $=id=>document.getElementById(id);
 const GG={"ไม้ไผ่และหวาย":["ไผ่","หวาย"],"เส้นใยจากพืช":["กก","กระจูด","ผักตบชวา","ฟางข้าว","กัญชง","ปอสา","กล้วย"],"เศษเหลือทางการเกษตร":["มะพร้าว","สับปะรด","ข้าวโพด","ทุเรียน","มังคุด","หมาก","กาแฟ"]};
 const REG=["เหนือ","ตะวันออกเฉียงเหนือ","กลาง","ตะวันออก","ตะวันตก","ใต้"];
-mats.forEach(m=>{m.grp=Object.keys(GG).find(g=>GG[g].includes(m.name));m.reg=new Set();m.prov=new Set();if(m.d)m.d.varieties.forEach(v=>v.src.forEach(r=>{m.reg.add(r[0]);m.prov.add(r[1])}))});
+mats.forEach(m=>{m.grp=m.grp||Object.keys(GG).find(g=>GG[g].includes(m.name))||"อื่นๆ";if(!m.reg){m.reg=new Set();m.prov=new Set();if(m.d)m.d.varieties.forEach(v=>v.src.forEach(r=>{m.reg.add(r[0]);m.prov.add(r[1])}))}});
 const fill=(id,a)=>$(id).insertAdjacentHTML("beforeend",a.map(x=>`<option>${x}</option>`).join(""));
-fill("fReg",REG);fill("fGrp",Object.keys(GG));fill("fBr",BR);fill("fProv",[...new Set(mats.flatMap(m=>[...m.prov]))].sort((a,b)=>a.localeCompare(b,"th")));
+fill("fReg",REG);fill("fGrp",[...Object.keys(GG),"อื่นๆ"]);fill("fBr",BR);fill("fProv",[...new Set(mats.flatMap(m=>[...m.prov]))].sort((a,b)=>a.localeCompare(b,"th")));
 const TX=[[49,270],[285,497],[511,723],[738,949],[964,1169],[1184,1395],[1411,1625]];
 $("bn").insertAdjacentHTML("beforeend",TX.map((t,i)=>`<button class="hs" data-b="${BR[i]}" aria-label="${BR[i]}" style="left:${t[0]/16.72}%;width:${(t[1]-t[0])/16.72}%"></button>`).join(""));
 let view="g";
@@ -122,7 +128,7 @@ function render(){
  $("grid").className="grid"+(view=="l"?" ls":"");
  $("count").textContent=l.length?`พบ ${l.length} วัสดุ`:"ไม่พบวัสดุที่ตรงกับตัวกรอง";
  $("grid").innerHTML=l.map(m=>{const v=m.d?m.d.varieties.length:0,sc=m.d?m.d.varieties.reduce((a,x)=>a+x.src.length,0):0;
- return `<button class="card${m.d?"":" soon"}" data-n="${m.name}"><div class="ico">${m.icon}</div><h3>${m.name}</h3><div class="meta">${m.grp} · ${m.d?`${v} สายพันธุ์ · ${sc} แหล่งวัตถุดิบ`:"กำลังรวบรวมข้อมูล"}</div>${m.br.slice(0,2).map(b=>`<span class="tag">${b}</span>`).join("")}${m.br.length>2?`<span class="tag">+${m.br.length-2}</span>`:""}</button>`}).join("");
+ return `<button class="card${m.d?"":" soon"}" data-n="${m.name}"><div class="ico">${m.icon}</div><h3>${m.name}</h3><div class="meta">${m.grp} · ${m.d?(v?`${v} สายพันธุ์ · ${sc} แหล่งวัตถุดิบ`:`${m.d.products.length} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล"}</div>${m.br.slice(0,2).map(b=>`<span class="tag">${b}</span>`).join("")}${m.br.length>2?`<span class="tag">+${m.br.length-2}</span>`:""}</button>`}).join("");
 }
 ["fReg","fGrp","fBr","fProv","sort","fData"].forEach(id=>$(id).onchange=render);$("hq").oninput=render;
 const go2=()=>$("ttl").scrollIntoView({behavior:"smooth"});
@@ -135,7 +141,7 @@ function open(n){
  let h=`<div>${m.br.map(b=>`<span class="tag">${b}</span>`).join("")}</div>`;
  if(!m.d){h+=`<p class="meta">ยังไม่มีข้อมูลสายพันธุ์และแหล่งวัตถุดิบ — จะแสดงอัตโนมัติเมื่อเพิ่มข้อมูลในชีต</p>`}
  else{
-  h+=`<h4>ผลิตภัณฑ์</h4><div>${m.d.products.map(p=>`<span class="tag">${p}</span>`).join("")}</div>`;
+  if(m.d.images&&m.d.images.length)h+=`<div class="gal">${m.d.images.map(i=>`<img src="images/${encodeURI(i)}" alt="" loading="lazy">`).join("")}</div>`;if(m.prov.size)h+=`<h4>จังหวัดที่พบวัตถุดิบ</h4><div>${[...m.prov].map(p=>`<span class="tag">${p}</span>`).join("")}</div>`;h+=`<h4>ผลิตภัณฑ์</h4><div>${m.d.products.map(p=>`<span class="tag">${p}</span>`).join("")}</div>`;
   m.d.varieties.forEach(v=>{
    h+=`<h4>สายพันธุ์: ${v.name}</h4>`;
    if(v.props.length)h+=`<ol>${v.props.map(p=>`<li>${p}</li>`).join("")}</ol>`;
@@ -145,9 +151,10 @@ function open(n){
 }
 $("close").onclick=()=>$("dlg").close();
 $("dlg").onclick=e=>{if(e.target==$("dlg"))$("dlg").close()};
+const pal=n=>{const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return[`hsl(${h} 55% 72%)`,`hsl(${h} 45% 42%)`,`hsl(${(h+30)%360} 60% 85%)`]};
 const COL={ไผ่:["#b7d37a","#5a9a4e","#e5efb8"],มะพร้าว:["#d9c3a0","#8a6a45","#f1e6d2"],ผักตบชวา:["#8fd0a0","#3f8f6a","#c7ecc9"],ฟางข้าว:["#f0dc8a","#c9a23c","#fff1b8"],กก:["#a7c88b","#6b8f55","#dbe8c4"],สับปะรด:["#ffd166","#e89a2c","#fff0a8"],กระจูด:["#9fc9a8","#5d8f78","#d2e6d6"],หวาย:["#d8a86b","#9a6a3a","#f0d3a3"],กัญชง:["#9bd18a","#3f8f4a","#d6f0b8"],กล้วย:["#f6e27a","#b9b04a","#fff5b5"],ข้าวโพด:["#ffe07a","#e0a82e","#fff3b0"],ทุเรียน:["#cfd96a","#8aa03a","#eef2a8"],มังคุด:["#b58bd6","#6a3f8f","#e3cdf2"],หมาก:["#e8a07a","#a8503a","#f6cdb8"],กาแฟ:["#c49a6c","#6b4630","#e6cfb2"],ปอสา:["#e6dcc8","#b3a584","#f7f1e4"]};
 const stage=$("stage");let cur=0,timer;
-stage.innerHTML=mats.map((m,i)=>{const c=COL[m.name];return `<div class="it" data-i="${i}"><div class="sh"></div><div class="orb" style="--a:${c[0]};--b:${c[1]};--c:${c[2]}"></div><div class="lb"><b>${m.name}</b><small>${m.d?m.d.varieties.length+" สายพันธุ์":"กำลังรวบรวมข้อมูล"}</small></div></div>`}).join("")+'<button class="ar" id="pv" aria-label="ก่อนหน้า">‹</button><button class="ar" id="nx" aria-label="ถัดไป">›</button>';
+stage.innerHTML=mats.map((m,i)=>{const c=COL[m.name]||pal(m.name);return `<div class="it" data-i="${i}"><div class="sh"></div><div class="orb" style="--a:${c[0]};--b:${c[1]};--c:${c[2]}"></div><div class="lb"><b>${m.name}</b><small>${m.d?(m.d.varieties.length?m.d.varieties.length+" สายพันธุ์":m.prov.size+" จังหวัด"):"กำลังรวบรวมข้อมูล"}</small></div></div>`}).join("")+'<button class="ar" id="pv" aria-label="ก่อนหน้า">‹</button><button class="ar" id="nx" aria-label="ถัดไป">›</button>';
 function layout(){const W=stage.clientWidth,sm=W<600,k=sm?.55:Math.min(1,W/1000),n=mats.length,gap=sm?30:20,R=sm?1:2;
  stage.style.height=((320+90)*k+90)+"px";
  stage.querySelectorAll(".it").forEach(el=>{const i=+el.dataset.i;let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
@@ -163,6 +170,8 @@ document.addEventListener("keydown",e=>{if($("dlg").open||e.target.tagName=="INP
 let sx=null;stage.addEventListener("pointerdown",e=>sx=e.clientX);stage.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(e.clientX<sx?1:-1);sx=null});
 addEventListener("resize",layout);layout();play();
 render();
+}
+main();
 </script>
 </body>
 </html>

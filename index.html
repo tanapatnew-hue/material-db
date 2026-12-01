@@ -70,6 +70,7 @@ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 3%,transpar
 .vt button.on{background:#3d5666;color:#fff;border-color:#3d5666}
 @media(max-width:900px){.fb{grid-template-columns:repeat(2,1fr)}}
 .grid.ls{grid-template-columns:1fr}.grid.ls .card{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.grid.ls .card h3{margin:0}.grid.ls .ico{font-size:2rem}
+a.card{display:block;text-decoration:none}
 .gal{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.gal img{height:160px;border-radius:10px}
 </style>
 <script src="config.js"></script>
@@ -108,6 +109,7 @@ src:[["ตะวันออก","ชลบุรี","สวนไผ่ตง�
 async function main(){
 const API=(window.APP_CONFIG||{}).API||"";let R=null;
 if(API){try{R=await (await fetch(API)).json();if(!R.materials)R=null}catch(e){console.warn(e)}}
+if(R)try{sessionStorage.setItem("mdb",JSON.stringify({t:Date.now(),d:R}))}catch(e){}
 const key=x=>String(x).toLowerCase().replace(/^\s*\d+\.\s*/,"").slice(0,5);
 const mats=R?R.materials.map(x=>{const br=BR.filter(b=>Object.keys(R.branches).some(k=>key(k)==key(b)&&R.branches[k].includes(x.name)));const has=x.varieties.length||x.products.length||x.provinces.length;return{name:x.name,icon:ICON[x.name]||"🌱",br,grp:x.grp,reg:new Set(x.regions),prov:new Set(x.provinces),d:has?{products:x.products,varieties:x.varieties,images:x.images}:null}}):ALL.map(n=>({name:n,icon:ICON[n],br:BR.filter((_,i)=>inBranch(n,i)),d:DATA[n]||null}));
 const $=id=>document.getElementById(id);
@@ -128,15 +130,15 @@ function render(){
  $("grid").className="grid"+(view=="l"?" ls":"");
  $("count").textContent=l.length?`พบ ${l.length} วัสดุ`:"ไม่พบวัสดุที่ตรงกับตัวกรอง";
  $("grid").innerHTML=l.map(m=>{const v=m.d?m.d.varieties.length:0,sc=m.d?m.d.varieties.reduce((a,x)=>a+x.src.length,0):0;
- return `<button class="card${m.d?"":" soon"}" data-n="${m.name}"><div class="ico">${m.icon}</div><h3>${m.name}</h3><div class="meta">${m.grp} · ${m.d?(v?`${v} สายพันธุ์ · ${sc} แหล่งวัตถุดิบ`:`${m.d.products.length} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล"}</div>${m.br.slice(0,2).map(b=>`<span class="tag">${b}</span>`).join("")}${m.br.length>2?`<span class="tag">+${m.br.length-2}</span>`:""}</button>`}).join("");
+ return `<a class="card${m.d?"":" soon"}" href="material.html?m=${encodeURIComponent(m.name)}" data-n="${m.name}"><div class="ico">${m.icon}</div><h3>${m.name}</h3><div class="meta">${m.grp} · ${m.d?(v?`${v} สายพันธุ์ · ${sc} แหล่งวัตถุดิบ`:`${m.d.products.length} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล"}</div>${m.br.slice(0,2).map(b=>`<span class="tag">${b}</span>`).join("")}${m.br.length>2?`<span class="tag">+${m.br.length-2}</span>`:""}</a>`}).join("");
 }
 ["fReg","fGrp","fBr","fProv","sort","fData"].forEach(id=>$(id).onchange=render);$("hq").oninput=render;
 const go2=()=>$("ttl").scrollIntoView({behavior:"smooth"});
 $("bn").onclick=e=>{const b=e.target.closest(".hs");if(b){$("fBr").value=$("fBr").value==b.dataset.b?"":b.dataset.b;render();go2()}else if(e.target.closest("#hgo"))go2()};
 $("hq").onkeydown=e=>{if(e.key=="Enter")go2()};
 $("vg").onclick=()=>{view="g";render()};$("vl").onclick=()=>{view="l";render()};
-$("grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(c.dataset.n)};
-function open(n){
+/* cards are links */
+function open(n){location.href="material.html?m="+encodeURIComponent(n);return;
  const m=mats.find(x=>x.name==n);$("dt").textContent=m.icon+" "+m.name;
  let h=`<div>${m.br.map(b=>`<span class="tag">${b}</span>`).join("")}</div>`;
  if(!m.d){h+=`<p class="meta">ยังไม่มีข้อมูลสายพันธุ์และแหล่งวัตถุดิบ — จะแสดงอัตโนมัติเมื่อเพิ่มข้อมูลในชีต</p>`}

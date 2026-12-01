@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วัสดุทั้งหมด — ฐานข้อมูลวัสดุธรรมชาติ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="./">ฐานข้อมูลวัสดุธรรมชาติ</a><a href="all.html">วัสดุทั้งหมด</a></nav>
+<div class="wrap" id="top">
+<h1 class="st" style="margin-top:30px">วัสดุทั้งหมด</h1>
+<input class="sr" id="q" placeholder="ค้นหาวัสดุ เช่น ไผ่ กล้วย กาแฟ" aria-label="ค้นหา">
+<div class="fb">
+<select id="fReg"><option value="">ภาคทั้งหมด</option></select>
+<select id="fGrp"><option value="">หมวดหมู่วัสดุ</option></select>
+<select id="fBr"><option value="">สาขาอุตสาหกรรม</option></select>
+<select id="fProv"><option value="">จังหวัด</option></select>
+<select id="sort"><option value="az">เรียง: ก-ฮ</option><option value="za">เรียง: ฮ-ก</option><option value="data">เรียง: มีข้อมูลก่อน</option></select>
+<label class="pick"><input type="checkbox" id="fData"> มีข้อมูลแล้ว</label>
+</div>
+<div class="vt"><button id="vg" class="on" aria-label="แบบตาราง">▦</button><button id="vl" aria-label="แบบรายการ">☰</button></div>
+<div class="meta" id="count" style="margin-bottom:10px">กำลังโหลดข้อมูล...</div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="common.js"></script>
+<script>
+let R=null,view="g",ready=false;
+const P=new URLSearchParams(location.search);
+const fill=(id,a)=>$(id).insertAdjacentHTML("beforeend",a.map(x=>`<option>${esc(x)}</option>`).join(""));
+function setup(){
+ fill("fReg",REG);fill("fBr",BR);
+ fill("fGrp",[...new Set(R.materials.map(m=>m.g))].sort((a,b)=>a.localeCompare(b,"th")));
+ fill("fProv",[...new Set(R.materials.flatMap(m=>m.provinces))].sort((a,b)=>a.localeCompare(b,"th")));
+ $("q").value=P.get("q")||"";
+ [["fBr","b"],["fReg","r"],["fProv","p"],["fGrp","g"]].forEach(([id,k])=>{const v=P.get(k);if(v&&[...$(id).options].some(o=>o.value==v))$(id).value=v});
+ ["fReg","fGrp","fBr","fProv","sort","fData"].forEach(id=>$(id).onchange=render);$("q").oninput=render;
+ $("vg").onclick=()=>{view="g";render()};$("vl").onclick=()=>{view="l";render()};
+}
+function render(){
+ const q=$("q").value.trim(),Rg=$("fReg").value,G=$("fGrp").value,B=$("fBr").value,Pv=$("fProv").value,D=$("fData").checked,s=$("sort").value;
+ let l=R.materials.filter(m=>(!q||m.name.includes(q))&&(!Rg||m.regions.includes(Rg))&&(!G||m.g==G)&&(!B||m.br.includes(B))&&(!Pv||m.provinces.includes(Pv))&&(!D||m.has));
+ l.sort((a,b)=>s=="za"?b.name.localeCompare(a.name,"th"):s=="data"?(b.has-a.has)||a.name.localeCompare(b.name,"th"):a.name.localeCompare(b.name,"th"));
+ const u=new URLSearchParams();[["q",q],["b",B],["r",Rg],["p",Pv],["g",G]].forEach(([k,v])=>{if(v)u.set(k,v)});
+ try{history.replaceState(null,"","all.html"+(u.toString()?"?"+u:""))}catch(e){}
+ $("vg").classList.toggle("on",view=="g");$("vl").classList.toggle("on",view=="l");
+ $("grid").className="grid"+(view=="l"?" ls":"");
+ $("count").textContent=l.length?`พบ ${l.length} วัสดุ`:"ไม่พบวัสดุที่ตรงกับตัวกรอง";
+ $("grid").innerHTML=l.map(cardHtml).join("");
+}
+swr("action=list",d=>{R=prep(d);if(!ready){ready=true;setup()}render()}).catch(e=>{if(!ready){$("count").textContent="";showErr($("top"),"โหลดข้อมูลไม่ได้: "+e.message)}});
+</script>
+</body>
+</html>

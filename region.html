@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ภาค — ฐานข้อมูลวัสดุธรรมชาติ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="./">ฐานข้อมูลวัสดุธรรมชาติ</a><a href="all.html">วัสดุทั้งหมด</a></nav>
+<main class="wrap" id="app"><p class="mute" style="margin-top:30px">กำลังโหลดข้อมูล...</p></main>
+<script src="common.js"></script>
+<script>
+const r=new URLSearchParams(location.search).get("r")||"";
+let shown=false;
+function render(d){
+ if(d.error){$("app").innerHTML="";showErr($("app"),d.error);$("app").insertAdjacentHTML("beforeend",'<p><a href="./">กลับหน้าแรก</a></p>');return}
+ const quick=shown;shown=true;d.materials.forEach(m=>{m.br=[];m.g=gOf(m)});
+ const S=d.summary;document.title="ภาค"+r+" — ฐานข้อมูลวัสดุธรรมชาติ";
+ let h=`<h1 class="st" style="margin-top:30px;text-align:left">ภาค${esc(r)}</h1><div class="chips">${REG.map(x=>`<a class="tag" style="${x==r?"outline:2px solid var(--green)":""}" href="region.html?r=${encodeURIComponent(x)}">ภาค${esc(x)}</a>`).join("")}</div>`;
+ h+=`<div class="stats" style="padding-top:6px"><div class="stat big rv"><b data-count="${S.s}">0</b><span>แหล่งชุมชน/วัตถุดิบ</span></div><div class="stat rv"><b data-count="${S.m}">0</b><span>วัสดุที่พบในภาคนี้</span></div><div class="stat rv"><b data-count="${S.pv}">0</b><span>จังหวัดที่มีข้อมูล</span></div></div>`;
+ h+=`<section class="sec"><h2 class="st">แหล่งชุมชน/วัตถุดิบ</h2>`;
+ h+=d.provinces.length?d.provinces.map(p=>`<section class="box"><h2 class="sub">${esc(p.name)} <span class="mute">(${p.sources.length})</span></h2><div class="tw"><table><tr><th>วัสดุ</th><th>สายพันธุ์</th><th>แหล่งชุมชน/วัตถุดิบ</th><th>ติดต่อ</th></tr>${p.sources.map(x=>`<tr><td><a href="material.html?m=${encodeURIComponent(x.m)}">${esc(x.m)}</a></td><td>${esc(x.v)}</td><td>${esc(x.n)}</td><td>${tel(x.c)}</td></tr>`).join("")}</table></div></section>`).join(""):`<p class="mute center">ยังไม่มีข้อมูลแหล่งชุมชน/วัตถุดิบของภาคนี้ — กำลังรวบรวม</p>`;
+ h+=`</section><section class="sec"><h2 class="st">วัสดุที่พบในภาค${esc(r)}</h2>${d.materials.length?`<div class="grid">${d.materials.map(cardHtml).join("")}</div>`:`<p class="mute center">ยังไม่มีวัสดุ</p>`}</section><div class="center"><a class="btn" href="all.html?r=${encodeURIComponent(r)}">ดูวัสดุภาคนี้ทั้งหมดพร้อมตัวกรอง</a></div>`;
+ mount($("app"),h,quick);
+}
+swr("action=region&r="+encodeURIComponent(r),render).catch(e=>{if(!shown){$("app").innerHTML="";showErr($("app"),"โหลดข้อมูลไม่ได้: "+e.message)}});
+</script>
+</body>
+</html>

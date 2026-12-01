@@ -1,0 +1,60 @@
+:root{color-scheme:light dark;--bg:#f6f7f4;--card:#fff;--ink:#1d2b26;--mute:#5d6b65;--line:#dfe4de;--green:#2f5d50;--chip:#e6eee9;--on:#fff;--land:#fff;--edge:#9db6c9}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--card:#1b2420;--ink:#e8eee9;--mute:#9fb0a7;--line:#2c3933;--green:#5fa38e;--chip:#25332d;--on:#0f1a15;--land:#1b2420;--edge:#46605a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--green)}
+.nav{background:var(--green);padding:12px 20px;display:flex;gap:20px;align-items:center}.nav a{color:var(--on);text-decoration:none;font-weight:600}.nav .brand{margin-right:auto;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.sec{padding:40px 0 4px}.st{text-align:center;font-size:1.7rem;margin:0 0 20px}
+.mute{color:var(--mute)}.center{text-align:center;margin:22px 0}
+.tag{display:inline-block;background:var(--chip);border-radius:8px;padding:2px 10px;font-size:.82rem;margin:4px 6px 0 0;color:var(--ink);text-decoration:none}
+a.tag:hover{outline:2px solid var(--green)}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 34px;text-decoration:none;font:inherit;cursor:pointer}.btn:hover{border-color:var(--green)}
+.err{background:#fde2e2;color:#7f1d1d;border-radius:12px;padding:12px 16px;margin:16px 0}
+/* การ์ดวัสดุ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}.card:hover{border-color:var(--green)}
+.card .ph{height:150px;background:var(--bg2,var(--chip)) center/cover}
+.card .bd{padding:12px 14px 14px}.card h3{margin:0 0 2px;font-size:1.1rem}
+.meta{color:var(--mute);font-size:.85rem}.soon{opacity:.8}
+.grid.ls{grid-template-columns:1fr}.grid.ls .card{display:flex;align-items:center}.grid.ls .ph{width:90px;height:90px;flex:none}
+.sk{height:240px;background:linear-gradient(90deg,var(--chip),var(--card),var(--chip));background-size:200% 100%;animation:sh 1.2s infinite;border:0}
+@keyframes sh{to{background-position:-200% 0}}
+/* ลูกแก้ว */
+.orb{width:var(--s,140px);height:var(--s,140px);border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 3%,transparent 11%),radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),transparent 55%),radial-gradient(circle at 72% 88%,rgba(0,0,0,.3),transparent 60%),var(--bg2,#9ab)}
+/* ตัวเลขสรุป */
+.stats{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;padding-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.stat b{display:block;font-size:2.6rem;line-height:1.15}.stat span{color:var(--mute)}
+.stat.big{background:var(--green);border-color:var(--green)}.stat.big b,.stat.big span{color:var(--on)}.stat.big b{font-size:3.8rem}.stat.big span{opacity:.9}
+/* อันดับจังหวัด */
+.seg{display:flex;justify-content:center;margin-bottom:14px}.seg div{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;border:0;background:var(--card);color:var(--ink);padding:8px 20px;cursor:pointer}.seg button.on{background:var(--green);color:var(--on)}
+.rk{display:grid;grid-template-columns:38px minmax(100px,190px) 1fr 76px;gap:14px;align-items:center;padding:7px 0;color:inherit;text-decoration:none}
+.rk .n{width:38px;height:38px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.rk .nm small{display:block;color:var(--mute);font-size:.75rem;line-height:1.2}
+.bar{height:16px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rk.in .bar i{width:var(--w)}.rk .v{text-align:right;font-weight:700}
+/* เลื่อนแล้วค่อยปรากฏ */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar i{transition:none}}
+/* ตัวกรอง */
+.fb{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+.fb select,.pick,.sr{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.sr{margin-bottom:12px}.pick{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}.pick input{width:18px;height:18px}
+.vt{display:flex;justify-content:flex-end;margin-bottom:12px}
+.vt button{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer;font-size:1.1rem}
+.vt button:first-child{border-radius:10px 0 0 10px}.vt button:last-child{border-radius:0 10px 10px 0}.vt button.on{background:#3d5666;color:#fff;border-color:#3d5666}
+@media(max-width:900px){.fb{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.rk{grid-template-columns:34px 1fr 56px}.rk .bar{grid-column:2/4;grid-row:2}}
+/* ตาราง */
+section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+h2.sub{font-size:1.15rem;margin:0 0 10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:var(--green);color:var(--on);text-align:left;padding:8px}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+ol.pr{margin:0 0 12px;padding-left:22px}
+.gal{display:flex;gap:10px;overflow-x:auto}.gal img{height:200px;border-radius:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:28px 0 8px}.top h1{margin:0 0 6px;font-size:2rem}
+button.sm{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 14px;cursor:pointer;margin-top:8px}

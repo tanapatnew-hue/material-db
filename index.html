@@ -5,175 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ฐานข้อมูลวัสดุธรรมชาติ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2b26;--mute:#5d6b65;--line:#dfe4de;--green:#2f5d50;--chip:#e6eee9;--on:#fff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1b2420;--ink:#e8eee9;--mute:#9fb0a7;--line:#2c3933;--green:#5fa38e;--chip:#25332d;--on:#0f1a15;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121815;--card:#1b2420;--ink:#e8eee9;--mute:#9fb0a7;--line:#2c3933;--green:#5fa38e;--chip:#25332d;--on:#0f1a15;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.55}
-header{background:var(--green);color:var(--on);padding:28px 20px}
-header h1{margin:0 0 4px;font-size:1.6rem}header p{margin:0;opacity:.85}
-main{max-width:1100px;margin:0 auto;padding:20px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-input,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-input{flex:1;min-width:180px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9rem}
-.chip.on{background:var(--green);color:var(--on);border-color:var(--green)}
-.count{color:var(--mute);font-size:.9rem;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.card:hover{border-color:var(--green)}
-.ico{font-size:2.4rem}.card h3{margin:6px 0 2px}
-.meta{color:var(--mute);font-size:.85rem}
-.tag{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 8px;font-size:.75rem;margin:6px 4px 0 0}
-.soon{opacity:.75}
-dialog{border:none;border-radius:16px;padding:0;width:min(860px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
-.dh h2{margin:0}.x{border:none;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
-.db{padding:16px 20px}
-.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th{background:var(--green);color:var(--on);text-align:left;padding:8px}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-h4{margin:16px 0 6px}ol{padding-left:20px;margin:0}
-.hero{position:relative;overflow:hidden;padding:20px 0 0;background:radial-gradient(ellipse at 50% 30%,var(--card),var(--bg) 70%)}
-#stage{position:relative;max-width:1100px;margin:0 auto;touch-action:pan-y;user-select:none}
-.it{position:absolute;bottom:0;width:170px;height:100%;transform:translateX(-50%);transition:left .6s cubic-bezier(.3,.8,.3,1),opacity .5s;cursor:pointer}
-.it.h{opacity:0;pointer-events:none}
-.orb{position:absolute;left:50%;transform:translateX(-50%);width:var(--s);height:var(--s);bottom:calc(60px + var(--m));border-radius:50%;transition:width .6s cubic-bezier(.3,.8,.3,1),height .6s cubic-bezier(.3,.8,.3,1),bottom .6s cubic-bezier(.3,.8,.3,1);
-background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 3%,transparent 11%),radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 55%),radial-gradient(circle at 72% 88%,rgba(0,0,0,.3),transparent 60%),conic-gradient(from 20deg,var(--a),var(--b),var(--c),var(--b),var(--a));box-shadow:inset 0 -8px 24px rgba(0,0,0,.12)}
-.sh{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;width:calc(var(--s)*1.1);height:22px;border-radius:50%;background:radial-gradient(closest-side,var(--b),transparent);opacity:.35;filter:blur(4px);transition:width .6s}
-.lb{position:absolute;bottom:0;width:100%;text-align:center;height:56px;color:var(--mute);transition:color .4s}
-.lb b{display:block;font-weight:400;font-size:1.1rem}.lb small{font-size:.82rem}
+.bn{position:relative;max-width:1672px;margin:0 auto;line-height:0;background:#fbf6ea}.bn img{width:100%;height:auto;display:block}
+.hs{position:absolute;top:66.1%;height:28.3%;border:0;background:none;border-radius:14px;cursor:pointer}.hs:hover{outline:3px solid rgba(255,255,255,.9)}
+#hq{position:absolute;left:11%;width:30.5%;top:43%;height:6.7%;border:0;border-radius:999px;background:transparent;font:clamp(10px,1.4vw,20px) "Noto Sans Thai",sans-serif;color:#1d2b26;padding:0 1%;line-height:normal;outline:none}
+#hq::placeholder{color:transparent}#hq:focus,#hq:not(:placeholder-shown){background:#fff}#hq:focus::placeholder{color:#8a948f}
+#hgo{position:absolute;left:41.5%;width:8.1%;top:43%;height:6.7%;background:none;border:0;border-radius:999px;cursor:pointer}
+.hero{overflow:hidden;padding-top:24px;background:radial-gradient(ellipse at 50% 30%,var(--card),var(--bg) 70%)}
+#stage{position:relative;max-width:1100px;margin:0 auto;touch-action:pan-y;user-select:none;height:460px}
+.it{position:absolute;bottom:0;width:170px;height:100%;transform:translateX(-50%);transition:left .6s cubic-bezier(.3,.8,.3,1),opacity .5s;cursor:pointer}.it.h{opacity:0;pointer-events:none}
+.it .orb{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(60px + var(--m,60px));transition:width .6s cubic-bezier(.3,.8,.3,1),height .6s cubic-bezier(.3,.8,.3,1),bottom .6s cubic-bezier(.3,.8,.3,1)}
+.sh{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;width:calc(var(--s,140px)*1.1);height:22px;border-radius:50%;background:radial-gradient(closest-side,var(--b),transparent);opacity:.35;filter:blur(4px);transition:width .6s}
+.lb{position:absolute;bottom:0;width:100%;text-align:center;height:56px;color:var(--mute);transition:color .4s}.lb b{display:block;font-weight:400;font-size:1.1rem}.lb small{font-size:.82rem}
 .it.c .lb{color:var(--ink)}.it.c .lb b{font-weight:700}
 .ar{position:absolute;bottom:16px;border:none;background:none;font-size:1.6rem;color:var(--ink);cursor:pointer;padding:6px 10px}
 .hint{text-align:center;color:var(--mute);font-size:.85rem;padding:0 0 14px}
-.bn{position:relative;max-width:1672px;margin:0 auto;line-height:0;background:#fbf6ea}
-.bn img{width:100%;height:auto;display:block}
-.hs{position:absolute;top:66.1%;height:28.3%;border:0;background:none;border-radius:14px;cursor:pointer}
-.hs:hover{outline:3px solid rgba(255,255,255,.9)}.hs.on{outline:4px solid #2f5d50}
-#hq{position:absolute;left:11%;width:30.5%;top:43%;height:6.7%;border:0;border-radius:999px;background:transparent;font-size:clamp(10px,1.4vw,20px);color:#1d2b26;padding:0 1%;flex:none;min-width:0;line-height:normal;outline:none}
-#hq::placeholder{color:transparent}#hq:focus,#hq:not(:placeholder-shown){background:#fff}#hq:focus::placeholder{color:#8a948f}
-#hgo{position:absolute;left:41.5%;width:8.1%;top:43%;height:6.7%;background:none;border:0;border-radius:999px;cursor:pointer}
-.ttl{text-align:center;margin:8px 0 18px;font-size:1.8rem}
-.fb{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:12px}
-.fb select,.pick{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
-.pick{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
-.pick input{flex:none;min-width:0;width:18px;height:18px;padding:0}
-.vt{display:flex;justify-content:flex-end;margin-bottom:12px}
-.vt button{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer;font-size:1.1rem}
-.vt button:first-child{border-radius:10px 0 0 10px}.vt button:last-child{border-radius:0 10px 10px 0}
-.vt button.on{background:#3d5666;color:#fff;border-color:#3d5666}
-@media(max-width:900px){.fb{grid-template-columns:repeat(2,1fr)}}
-.grid.ls{grid-template-columns:1fr}.grid.ls .card{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.grid.ls .card h3{margin:0}.grid.ls .ico{font-size:2rem}
-a.card{display:block;text-decoration:none}
-.gal{display:flex;gap:8px;overflow-x:auto;margin-top:12px}.gal img{height:160px;border-radius:10px}
+.mapgrid{display:grid;grid-template-columns:1fr minmax(230px,330px) 1fr;gap:20px;align-items:center}.col{display:grid;gap:14px}
+.rc{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.rc h3{margin:0 0 4px}.rc p{margin:8px 0;color:var(--mute);font-size:.9rem}.rc .go{font-weight:600;text-decoration:underline}.rc.on{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.mp svg{width:100%;max-height:620px;display:block}
+.rg path{fill:var(--land);stroke:var(--edge);stroke-width:1;transition:fill .2s;cursor:pointer}.rg.on path{fill:var(--green)}
+.rg text{font-size:17px;font-weight:700;text-anchor:middle;pointer-events:none;fill:var(--ink)}.rg.on text{fill:var(--on)}
+@media(max-width:800px){.mapgrid{grid-template-columns:1fr}.mp{order:-1}}
+footer{color:var(--mute);font-size:.8rem;text-align:center;padding:30px 0 40px}
 </style>
-<script src="config.js"></script>
 </head>
 <body>
+<nav class="nav"><a class="brand" href="./">ฐานข้อมูลวัสดุธรรมชาติ</a><a href="all.html">วัสดุทั้งหมด</a></nav>
 <section class="bn" id="bn"><img src="banner.jpg" alt="ฐานข้อมูลวัสดุธรรมชาติ"><input id="hq" placeholder="ค้นหาวัสดุธรรมชาติ" aria-label="ค้นหา"><button id="hgo" aria-label="ค้นหา"></button></section>
-<section class="hero"><div id="stage"></div><div class="hint">คลิกวัสดุตรงกลางเพื่อดูรายละเอียด · ลาก/กดลูกศรเพื่อเลื่อนดูวัสดุอื่น</div></section>
-<main>
-<h2 class="ttl" id="ttl">วัสดุทั้งหมด</h2>
-<div class="fb">
-<select id="fReg"><option value="">ภาคทั้งหมด</option></select>
-<select id="fGrp"><option value="">หมวดหมู่วัสดุ</option></select>
-<select id="fBr"><option value="">สาขาอุตสาหกรรม</option></select>
-<select id="fProv"><option value="">จังหวัด</option></select>
-<select id="sort"><option value="az">เรียง: ก-ฮ</option><option value="za">เรียง: ฮ-ก</option><option value="data">เรียง: มีข้อมูลก่อน</option></select>
-<label class="pick"><input type="checkbox" id="fData"> มีข้อมูลแล้ว</label>
+<div class="wrap" id="top">
+ <div class="stats" id="stats"><div class="stat big"><b>—</b><span>แหล่งชุมชน/วัตถุดิบ</span></div><div class="stat"><b>—</b><span>วัสดุ</span></div><div class="stat"><b>—</b><span>สาขาอุตสาหกรรม</span></div></div>
 </div>
-<div class="vt"><button id="vg" class="on" aria-label="แบบตาราง">▦</button><button id="vl" aria-label="แบบรายการ">☰</button></div>
-<div class="count" id="count">กำลังโหลดข้อมูล...</div>
-<div class="grid" id="grid"></div>
-</main>
-<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button class="x" id="close" aria-label="ปิด">×</button></div><div class="db" id="dbody"></div></dialog>
+<section class="hero" style="margin-top:28px"><div id="stage"></div><div class="hint">คลิกวัสดุตรงกลางเพื่อดูรายละเอียด · ลาก/กดลูกศรเพื่อเลื่อนดูวัสดุอื่น</div></section>
+<div class="wrap">
+ <section class="sec"><h2 class="st">วัสดุแนะนำ</h2>
+  <div class="grid" id="feat"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></div>
+  <div class="center"><a class="btn" href="all.html">ดูทั้งหมด</a></div></section>
+ <section class="sec"><h2 class="st">จังหวัดที่มีวัตถุดิบ</h2>
+  <div class="seg"><div id="seg"><button data-k="m" class="on">จำนวนวัสดุ</button><button data-k="s">จำนวนแหล่งชุมชน/วัตถุดิบ</button></div></div>
+  <div id="rank"></div></section>
+ <section class="sec" id="mapSec"><h2 class="st">สำรวจตามภาค</h2><div id="mapbox" style="min-height:300px"></div></section>
+ <footer>แผนที่ภาค: Open GIS Data Thailand (chingchai/OpenGISData-Thailand) สัญญาอนุญาต CC BY 4.0 · รวมจังหวัดเป็น 6 ภาคและลดรายละเอียดเส้น</footer>
+</div>
+<script src="common.js"></script>
 <script>
-const BR=["Fashion & Lifestyle","Furniture & Home Decor","Packaging","Jewelry & Accessories","Craft","Cosmetics","Others"];
-const ALL=["ไผ่","มะพร้าว","ผักตบชวา","ฟางข้าว","กก","สับปะรด","กระจูด","หวาย","กัญชง","กล้วย","ข้าวโพด","ทุเรียน","มังคุด","หมาก","กาแฟ","ปอสา"];
-const ICON={ไผ่:"🎋",มะพร้าว:"🥥",ผักตบชวา:"🌿",ฟางข้าว:"🌾",กก:"🌱",สับปะรด:"🍍",กระจูด:"🌿",หวาย:"🪴",กัญชง:"🍃",กล้วย:"🍌",ข้าวโพด:"🌽",ทุเรียน:"🍈",มังคุด:"🍇",หมาก:"🌴",กาแฟ:"☕",ปอสา:"📜"};
-const MATRIX={5:ALL};
-const CS=["กัญชง","กล้วย","ข้าวโพด","มังคุด","กาแฟ","ปอสา"];
-const OT=ALL.filter(m=>m!="ไผ่"&&m!="มะพร้าว");
-const inBranch=(m,i)=>i<5?true:i==5?CS.includes(m):OT.includes(m);
-const DATA={ไผ่:{products:["เสื้อผ้า","ผ้าพันคอ","ถุงเท้าใยไผ่","กระเป๋า","หมวก","รองเท้า","เครื่องนอน","โต๊ะ","เก้าอี้","ชั้นวางของ","กล่องบรรจุภัณฑ์","จักสาน"],
-varieties:[
-{name:"ไผ่ตง",props:["ลำต้น แข็งแรง เหนียว รับแรงดึงได้ดี น้ำหนักเบาเมื่อเทียบกับความแข็งแรง เหมาะกับงานก่อสร้าง เฟอร์นิเจอร์ และงานแปรรูป","กิ่งไผ่ ขนาดเล็กและแตกแขนง เหมาะสำหรับงานจักสาน งานประดิษฐ์ วัสดุรองรับ และเชื้อเพลิงชีวมวล","ใบไผ่ มีเส้นใยและสารอินทรีย์ เหมาะสำหรับอาหารสัตว์ ปุ๋ยหมัก วัสดุคลุมดิน และวัสดุชีวภาพ","หน่อไผ่ ความชื้นสูง เนื้ออ่อนและรับประทานได้ เหมาะสำหรับแปรรูปเป็นอาหาร"],
-src:[["ตะวันออก","ชลบุรี","สวนไผ่ตงลืมแล้ง พฤกษ์พัน อ.ศรีราชา","081-364-6131"],["ตะวันออก","ปราจีนบุรี","วิสาหกิจชุมชนเกษตรแปลงไผ่ลุ่ม อ.นาดี","098-884-035"],["ตะวันออก","ปราจีนบุรี","สวนคุณสอาด ใจเชื่อม อ.ประจันตคาม","086-839-2258"],["ตะวันออก","ปราจีนบุรี","ไผ่พญา บูรพา ปราจีนบุรี","087-614-2912"],["ตะวันออก","ปราจีนบุรี","บ้านสวนลุงผอม อ.ประจันตคาม","086-628-1919"]]},
-{name:"ไผ่ซางหม่น",props:[],src:[["เหนือ","แพร่","แปลงใหญ่ไผ่ ต.ผาบอก อ.ลอง","054-656-111"],["เหนือ","อุตรดิตถ์","สวนประดับพันธุ์ไม้ อ.เมืองอุตรดิตถ์","094-745-9628"],["เหนือ","น่าน","น่านหนานราชฟาร์ม อ.บ้านหลวง","096-513-5433"],["เหนือ","ลำปาง","แปลงไผ่ซางหม่น ต.วังเงิน อ.แม่ทะ",""],["เหนือ","ลำพูน","ภาสิทธิ์ฟาร์ม อ.เมืองลำพูน","080-241-9626"]]}]}};
-async function main(){
-const API=(window.APP_CONFIG||{}).API||"";let R=null;
-if(API){try{R=await (await fetch(API)).json();if(!R.materials)R=null}catch(e){console.warn(e)}}
-if(R)try{sessionStorage.setItem("mdb",JSON.stringify({t:Date.now(),d:R}))}catch(e){}
-const key=x=>String(x).toLowerCase().replace(/^\s*\d+\.\s*/,"").slice(0,5);
-const mats=R?R.materials.map(x=>{const br=BR.filter(b=>Object.keys(R.branches).some(k=>key(k)==key(b)&&R.branches[k].includes(x.name)));const has=x.varieties.length||x.products.length||x.provinces.length;return{name:x.name,icon:ICON[x.name]||"🌱",br,grp:x.grp,reg:new Set(x.regions),prov:new Set(x.provinces),d:has?{products:x.products,varieties:x.varieties,images:x.images}:null}}):ALL.map(n=>({name:n,icon:ICON[n],br:BR.filter((_,i)=>inBranch(n,i)),d:DATA[n]||null}));
-const $=id=>document.getElementById(id);
-const GG={"ไม้ไผ่และหวาย":["ไผ่","หวาย"],"เส้นใยจากพืช":["กก","กระจูด","ผักตบชวา","ฟางข้าว","กัญชง","ปอสา","กล้วย"],"เศษเหลือทางการเกษตร":["มะพร้าว","สับปะรด","ข้าวโพด","ทุเรียน","มังคุด","หมาก","กาแฟ"]};
-const REG=["เหนือ","ตะวันออกเฉียงเหนือ","กลาง","ตะวันออก","ตะวันตก","ใต้"];
-mats.forEach(m=>{m.grp=m.grp||Object.keys(GG).find(g=>GG[g].includes(m.name))||"อื่นๆ";if(!m.reg){m.reg=new Set();m.prov=new Set();if(m.d)m.d.varieties.forEach(v=>v.src.forEach(r=>{m.reg.add(r[0]);m.prov.add(r[1])}))}});
-const fill=(id,a)=>$(id).insertAdjacentHTML("beforeend",a.map(x=>`<option>${x}</option>`).join(""));
-fill("fReg",REG);fill("fGrp",[...Object.keys(GG),"อื่นๆ"]);fill("fBr",BR);fill("fProv",[...new Set(mats.flatMap(m=>[...m.prov]))].sort((a,b)=>a.localeCompare(b,"th")));
+let shown=false,built=false,LR=null,metric="m",mapLoaded=false;
+const COLS=["#12392f","#1d5446","#2a6f5d","#3a8a74","#4ea089","#6bb59f","#2f8f83","#c4a23a","#d27a3a","#b5546e"];
+const LBL={"ตะวันออกเฉียงเหนือ":"อีสาน"};
+/* ---- ภาพปก: ช่องค้นหา + ปุ่มสาขา ---- */
 const TX=[[49,270],[285,497],[511,723],[738,949],[964,1169],[1184,1395],[1411,1625]];
-$("bn").insertAdjacentHTML("beforeend",TX.map((t,i)=>`<button class="hs" data-b="${BR[i]}" aria-label="${BR[i]}" style="left:${t[0]/16.72}%;width:${(t[1]-t[0])/16.72}%"></button>`).join(""));
-let view="g";
-function render(){
- const q=$("hq").value.trim(),R=$("fReg").value,G=$("fGrp").value,B=$("fBr").value,P=$("fProv").value,D=$("fData").checked,s=$("sort").value;
- let l=mats.filter(m=>(!q||m.name.includes(q))&&(!R||m.reg.has(R))&&(!G||m.grp==G)&&(!B||m.br.includes(B))&&(!P||m.prov.has(P))&&(!D||m.d));
- l.sort((a,b)=>s=="za"?b.name.localeCompare(a.name,"th"):s=="data"?(!!b.d-!!a.d)||a.name.localeCompare(b.name,"th"):a.name.localeCompare(b.name,"th"));
- document.querySelectorAll(".hs").forEach(b=>b.classList.toggle("on",b.dataset.b==B));
- $("vg").classList.toggle("on",view=="g");$("vl").classList.toggle("on",view=="l");
- $("grid").className="grid"+(view=="l"?" ls":"");
- $("count").textContent=l.length?`พบ ${l.length} วัสดุ`:"ไม่พบวัสดุที่ตรงกับตัวกรอง";
- $("grid").innerHTML=l.map(m=>{const v=m.d?m.d.varieties.length:0,sc=m.d?m.d.varieties.reduce((a,x)=>a+x.src.length,0):0;
- return `<a class="card${m.d?"":" soon"}" href="material.html?m=${encodeURIComponent(m.name)}" data-n="${m.name}"><div class="ico">${m.icon}</div><h3>${m.name}</h3><div class="meta">${m.grp} · ${m.d?(v?`${v} สายพันธุ์ · ${sc} แหล่งวัตถุดิบ`:`${m.d.products.length} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล"}</div>${m.br.slice(0,2).map(b=>`<span class="tag">${b}</span>`).join("")}${m.br.length>2?`<span class="tag">+${m.br.length-2}</span>`:""}</a>`}).join("");
+$("bn").insertAdjacentHTML("beforeend",TX.map((t,i)=>`<button class="hs" data-b="${i}" aria-label="${BR[i]}" style="left:${t[0]/16.72}%;width:${(t[1]-t[0])/16.72}%"></button>`).join(""));
+const go=()=>{const q=$("hq").value.trim();location.href="all.html"+(q?"?q="+encodeURIComponent(q):"")};
+$("bn").onclick=e=>{const b=e.target.closest(".hs");if(b)location.href="all.html?b="+encodeURIComponent(BR[+b.dataset.b]);else if(e.target.closest("#hgo"))go()};
+$("hq").onkeydown=e=>{if(e.key=="Enter")go()};
+/* ---- ลูกแก้ว ---- */
+function carousel(M){
+ const st=$("stage");let cur=0,timer;
+ st.innerHTML=M.map((m,i)=>`<div class="it" data-i="${i}" style="--b:${colorOf(m)[1]}"><div class="sh"></div><div class="orb"></div><div class="lb"><b>${esc(m.name)}</b><small>${esc(m.has?(m.nv?m.nv+" สายพันธุ์":m.ns?m.ns+" แหล่ง":m.np+" ผลิตภัณฑ์"):"กำลังรวบรวมข้อมูล")}</small></div></div>`).join("")+'<button class="ar" id="pv" aria-label="ก่อนหน้า">‹</button><button class="ar" id="nx" aria-label="ถัดไป">›</button>';
+ const items=[...st.querySelectorAll(".it")];
+ function layout(){const W=st.clientWidth,sm=W<600,k=sm?.55:Math.min(1,W/1000),n=M.length,gap=sm?30:20,Rr=sm?1:2;
+  st.style.height=((320+90)*k+90)+"px";
+  items.forEach((el,i)=>{let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
+   el.classList.toggle("h",a>Rr);el.classList.toggle("c",a==0);el.style.left=(50+d*gap)+"%";el.style.zIndex=10-a;
+   el.style.setProperty("--s",[320,190,120][Math.min(a,2)]*k+"px");el.style.setProperty("--m",[90,50,30][Math.min(a,2)]*k+"px");
+   if(a<=3&&!el.dataset.s){el.dataset.s=1;el.querySelector(".orb").style.setProperty("--bg2",bgOf(M[i]))}});
+  const ax=sm?95:130;$("pv").style.left=`calc(50% - ${ax}px)`;$("nx").style.left=`calc(50% + ${ax-30}px)`}
+ const move=d=>{cur=((cur+d)%M.length+M.length)%M.length;layout();play()};
+ function play(){clearInterval(timer);if(REDUCED)return;timer=setInterval(()=>{if(!document.hidden&&!st.matches(":hover")){cur=(cur+1)%M.length;layout()}},4000)}
+ st.onclick=e=>{if(e.target.closest(".ar"))return;const it=e.target.closest(".it");if(!it||it.classList.contains("h"))return;const i=+it.dataset.i;if(i==cur)location.href="material.html?m="+encodeURIComponent(M[i].name);else{cur=i;layout();play()}};
+ $("pv").onclick=()=>move(-1);$("nx").onclick=()=>move(1);
+ document.addEventListener("keydown",e=>{if(e.target.tagName=="INPUT")return;if(e.key=="ArrowLeft")move(-1);if(e.key=="ArrowRight")move(1)});
+ let sx=null;st.addEventListener("pointerdown",e=>sx=e.clientX);st.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)move(e.clientX<sx?1:-1);sx=null});
+ addEventListener("resize",layout);layout();play();
 }
-["fReg","fGrp","fBr","fProv","sort","fData"].forEach(id=>$(id).onchange=render);$("hq").oninput=render;
-const go2=()=>$("ttl").scrollIntoView({behavior:"smooth"});
-$("bn").onclick=e=>{const b=e.target.closest(".hs");if(b){$("fBr").value=$("fBr").value==b.dataset.b?"":b.dataset.b;render();go2()}else if(e.target.closest("#hgo"))go2()};
-$("hq").onkeydown=e=>{if(e.key=="Enter")go2()};
-$("vg").onclick=()=>{view="g";render()};$("vl").onclick=()=>{view="l";render()};
-/* cards are links */
-function open(n){location.href="material.html?m="+encodeURIComponent(n);return;
- const m=mats.find(x=>x.name==n);$("dt").textContent=m.icon+" "+m.name;
- let h=`<div>${m.br.map(b=>`<span class="tag">${b}</span>`).join("")}</div>`;
- if(!m.d){h+=`<p class="meta">ยังไม่มีข้อมูลสายพันธุ์และแหล่งวัตถุดิบ — จะแสดงอัตโนมัติเมื่อเพิ่มข้อมูลในชีต</p>`}
- else{
-  if(m.d.images&&m.d.images.length)h+=`<div class="gal">${m.d.images.map(i=>`<img src="images/${encodeURI(i)}" alt="" loading="lazy">`).join("")}</div>`;if(m.prov.size)h+=`<h4>จังหวัดที่พบวัตถุดิบ</h4><div>${[...m.prov].map(p=>`<span class="tag">${p}</span>`).join("")}</div>`;h+=`<h4>ผลิตภัณฑ์</h4><div>${m.d.products.map(p=>`<span class="tag">${p}</span>`).join("")}</div>`;
-  m.d.varieties.forEach(v=>{
-   h+=`<h4>สายพันธุ์: ${v.name}</h4>`;
-   if(v.props.length)h+=`<ol>${v.props.map(p=>`<li>${p}</li>`).join("")}</ol>`;
-   h+=`<div class="wrap"><table><tr><th>ภาค</th><th>จังหวัด</th><th>แหล่งชุมชน/วัตถุดิบ</th><th>ติดต่อ</th></tr>${v.src.map(r=>`<tr>${r.map(c=>`<td>${c||"-"}</td>`).join("")}</tr>`).join("")}</table></div>`});
- }
- $("dbody").innerHTML=h;$("dlg").showModal();
+/* ---- อันดับจังหวัด ---- */
+function rank(R,quick){
+ const k=metric,a=R.ranking.slice().sort((x,y)=>y[k]-x[k]||x.p.localeCompare(y.p,"th")).filter(x=>x[k]>0).slice(0,10),max=a.length?a[0][k]:1;
+ mount($("rank"),a.length?a.map((x,i)=>`<a class="rk rv" href="all.html?p=${encodeURIComponent(x.p)}" style="--w:${Math.max(3,x[k]/max*100)}%;--d:${i*.08}s"><span class="n" style="background:${COLS[i]}">${i+1}</span><span class="nm">${esc(x.p)}<small>ภาค${esc(x.r)}</small></span><span class="bar"><i style="background:${COLS[i]}"></i></span><span class="v" data-count="${x[k]}">0</span></a>`).join(""):`<p class="mute center">ยังไม่มีข้อมูลสำหรับจัดอันดับ</p>`,quick);
 }
-$("close").onclick=()=>$("dlg").close();
-$("dlg").onclick=e=>{if(e.target==$("dlg"))$("dlg").close()};
-const pal=n=>{const h=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);return[`hsl(${h} 55% 72%)`,`hsl(${h} 45% 42%)`,`hsl(${(h+30)%360} 60% 85%)`]};
-const COL={ไผ่:["#b7d37a","#5a9a4e","#e5efb8"],มะพร้าว:["#d9c3a0","#8a6a45","#f1e6d2"],ผักตบชวา:["#8fd0a0","#3f8f6a","#c7ecc9"],ฟางข้าว:["#f0dc8a","#c9a23c","#fff1b8"],กก:["#a7c88b","#6b8f55","#dbe8c4"],สับปะรด:["#ffd166","#e89a2c","#fff0a8"],กระจูด:["#9fc9a8","#5d8f78","#d2e6d6"],หวาย:["#d8a86b","#9a6a3a","#f0d3a3"],กัญชง:["#9bd18a","#3f8f4a","#d6f0b8"],กล้วย:["#f6e27a","#b9b04a","#fff5b5"],ข้าวโพด:["#ffe07a","#e0a82e","#fff3b0"],ทุเรียน:["#cfd96a","#8aa03a","#eef2a8"],มังคุด:["#b58bd6","#6a3f8f","#e3cdf2"],หมาก:["#e8a07a","#a8503a","#f6cdb8"],กาแฟ:["#c49a6c","#6b4630","#e6cfb2"],ปอสา:["#e6dcc8","#b3a584","#f7f1e4"]};
-const stage=$("stage");let cur=0,timer;
-stage.innerHTML=mats.map((m,i)=>{const c=COL[m.name]||pal(m.name);return `<div class="it" data-i="${i}"><div class="sh"></div><div class="orb" style="--a:${c[0]};--b:${c[1]};--c:${c[2]}"></div><div class="lb"><b>${m.name}</b><small>${m.d?(m.d.varieties.length?m.d.varieties.length+" สายพันธุ์":m.prov.size+" จังหวัด"):"กำลังรวบรวมข้อมูล"}</small></div></div>`}).join("")+'<button class="ar" id="pv" aria-label="ก่อนหน้า">‹</button><button class="ar" id="nx" aria-label="ถัดไป">›</button>';
-function layout(){const W=stage.clientWidth,sm=W<600,k=sm?.55:Math.min(1,W/1000),n=mats.length,gap=sm?30:20,R=sm?1:2;
- stage.style.height=((320+90)*k+90)+"px";
- stage.querySelectorAll(".it").forEach(el=>{const i=+el.dataset.i;let d=((i-cur)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
-  el.classList.toggle("h",a>R);el.classList.toggle("c",a==0);
-  el.style.left=(50+d*gap)+"%";el.style.zIndex=10-a;
-  el.style.setProperty("--s",[320,190,120][Math.min(a,2)]*k+"px");el.style.setProperty("--m",[90,50,30][Math.min(a,2)]*k+"px");});
- const ax=sm?95:130;$("pv").style.left=`calc(50% - ${ax}px)`;$("nx").style.left=`calc(50% + ${ax-30}px)`;}
-function go(d){cur=((cur+d)%mats.length+mats.length)%mats.length;layout();play()}
-function play(){clearInterval(timer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(()=>{if(!$("dlg").open&&!stage.matches(":hover")){cur=(cur+1)%mats.length;layout()}},4000)}
-stage.onclick=e=>{if(e.target.closest(".ar"))return;const it=e.target.closest(".it");if(!it||it.classList.contains("h"))return;const i=+it.dataset.i;if(i==cur)open(mats[i].name);else{cur=i;layout();play()}};
-$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
-document.addEventListener("keydown",e=>{if($("dlg").open||e.target.tagName=="INPUT")return;if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1)});
-let sx=null;stage.addEventListener("pointerdown",e=>sx=e.clientX);stage.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(e.clientX<sx?1:-1);sx=null});
-addEventListener("resize",layout);layout();play();
-render();
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b||!LR)return;metric=b.dataset.k;$("seg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));rank(LR,false)};
+/* ---- แผนที่ภาค (โหลดเมื่อเลื่อนใกล้ถึง) ---- */
+function mapSec(R){
+ const T=window.TH_MAP;if(!T||!R)return;const info={};R.regions.forEach(r=>info[r.name]=r);
+ const card=n=>{const r=info[n]||{m:0,s:0,pv:0,top:[]};return `<a class="rc" data-r="${n}" href="region.html?r=${encodeURIComponent(n)}"><h3>ภาค${n}</h3><div class="meta">${r.m} วัสดุ · ${r.s} แหล่งชุมชน/วัตถุดิบ · ${r.pv} จังหวัด</div><p>${r.top.length?"วัสดุเด่น: "+r.top.map(esc).join(", "):"กำลังรวบรวมข้อมูล"}</p><span class="go">สำรวจภาค${n} →</span></a>`};
+ const svg=`<svg viewBox="${T.viewBox}" role="img" aria-label="แผนที่ภาคของประเทศไทย">${Object.keys(T.regions).map(n=>`<a class="rg" data-r="${n}" href="region.html?r=${encodeURIComponent(n)}"><path d="${T.regions[n].d}"/><text x="${T.regions[n].x}" y="${T.regions[n].y}">${LBL[n]||n}</text></a>`).join("")}</svg>`;
+ $("mapbox").innerHTML=`<div class="mapgrid"><div class="col">${["เหนือ","ตะวันออกเฉียงเหนือ","ตะวันตก"].map(card).join("")}</div><div class="mp">${svg}</div><div class="col">${["กลาง","ตะวันออก","ใต้"].map(card).join("")}</div></div>`;
 }
-main();
+const hov=(e,on)=>{const t=e.target.closest&&e.target.closest("[data-r]");if(!t)return;document.querySelectorAll('[data-r="'+t.dataset.r+'"]').forEach(x=>x.classList.toggle("on",on))};
+$("mapbox").addEventListener("mouseover",e=>hov(e,true));$("mapbox").addEventListener("mouseout",e=>hov(e,false));
+$("mapbox").addEventListener("focusin",e=>hov(e,true));$("mapbox").addEventListener("focusout",e=>hov(e,false));
+if(window.IntersectionObserver){const mo=new IntersectionObserver(es=>{if(es[0].isIntersecting){mo.disconnect();const s=document.createElement("script");s.src="thmap.js";s.onload=()=>{mapLoaded=true;mapSec(LR)};document.head.appendChild(s)}},{rootMargin:"400px"});mo.observe($("mapSec"))}
+/* ---- วาดหน้า ---- */
+function render(R){
+ if(!R.stats){showErr($("top"),"สคริปต์ Apps Script ยังเป็นเวอร์ชันเก่า — วาง Code.gs ใหม่แล้ว Deploy เป็น New version");return}
+ const quick=shown;shown=true;prep(R);LR=R;const S=R.stats;
+ mount($("stats"),`<div class="stat big rv"><b data-count="${S.sources}">0</b><span>แหล่งชุมชน/วัตถุดิบ · กระจายใน ${S.srcProvinces} จังหวัด</span></div><div class="stat rv"><b data-count="${S.materials}">0</b><span>วัสดุ · มีข้อมูลแล้ว ${S.withData} รายการ</span></div><div class="stat rv"><b data-count="${S.branches}">0</b><span>สาขาอุตสาหกรรม</span></div>`,quick);
+ if(!built){built=true;carousel(R.materials.slice().sort((a,b)=>(b.has-a.has)))}
+ const f=R.materials.filter(m=>m.featured).slice(0,8);
+ $("feat").innerHTML=f.length?f.map(cardHtml).join(""):`<p class="mute center" style="grid-column:1/-1">ยังไม่มีวัสดุแนะนำ</p>`;
+ rank(R,quick);if(mapLoaded)mapSec(R);
+}
+swr("action=list",render).catch(e=>{if(!shown)showErr($("top"),"โหลดข้อมูลไม่ได้: "+e.message)});
 </script>
 </body>
 </html>

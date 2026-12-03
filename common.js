@@ -35,3 +35,6 @@ function countUp(el,quick){const to=+el.dataset.count||0,f0=n=>n.toLocaleString(
 const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(x=>countUp(x));if(e.target.dataset.count)countUp(e.target);io.unobserve(e.target)}}),{threshold:.15}):null;
 function mount(el,html,quick){el.innerHTML=html;el.querySelectorAll(".rv").forEach(x=>{if(quick||!io||REDUCED){x.classList.add("in");x.querySelectorAll("[data-count]").forEach(n=>countUp(n,true))}else io.observe(x)})}
 const showErr=(el,msg)=>{el.insertAdjacentHTML("afterbegin",`<div class="err">${esc(msg)}</div>`)};
+/* สถิติผู้เข้าชม (GoatCounter: ไม่ใช้คุกกี้) — ทำงานเมื่อใส่ GC ใน config.js */
+(function(){const g=(window.APP_CONFIG||{}).GC;if(!g||!/^[a-z0-9-]+$/i.test(g))return;
+ const s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://"+g+".goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)})();

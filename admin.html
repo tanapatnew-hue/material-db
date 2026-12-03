@@ -32,14 +32,14 @@ a{color:var(--g)}
 <label for="type">ต้องการเพิ่มอะไร</label>
 <select id="type">
 <option value="source">แหล่งชุมชน/วัตถุดิบ</option>
-<option value="variety">สายพันธุ์ (พร้อมคุณสมบัติ)</option>
+<option value="variety">สายพันธุ์ (และคุณสมบัติของวัสดุ)</option>
 <option value="product">ผลิตภัณฑ์</option>
 <option value="newmat">เสนอวัสดุใหม่ที่ยังไม่มีในรายการ</option>
 </select>
 
 <div data-t="variety source product"><label for="mat">วัสดุ</label><select id="mat"></select></div>
 <div data-t="variety source"><label for="variety">สายพันธุ์</label><input id="variety" list="vl" autocomplete="off" placeholder="เลือกที่มีอยู่หรือพิมพ์ใหม่"><datalist id="vl"></datalist></div>
-<div data-t="variety"><label for="props">คุณสมบัติ</label><textarea id="props" rows="4" placeholder="1. ... 2. ..."></textarea></div>
+<div data-t="variety"><label for="props">คุณสมบัติของวัสดุ (ใช้ร่วมกันทุกสายพันธุ์ ไม่ต้องกรอกถ้าไม่มีเพิ่ม)</label><textarea id="props" rows="4" placeholder="1. ... 2. ..."></textarea></div>
 <div data-t="source"><label for="prov">จังหวัด</label><input id="prov" list="pl" autocomplete="off" placeholder="เช่น ปราจีนบุรี"><datalist id="pl"></datalist></div>
 <div data-t="source"><label for="src">ชื่อแหล่งชุมชน/วัตถุดิบ</label><input id="src"></div>
 <div data-t="source"><label for="contact">ช่องทางการติดต่อ</label><input id="contact" placeholder="เบอร์โทร / LINE / อีเมล"></div>

@@ -29,12 +29,23 @@
 .rg path{fill:var(--land);stroke:var(--edge);stroke-width:1;transition:fill .2s;cursor:pointer}.rg.on path{fill:var(--green)}
 .rg text{font-size:17px;font-weight:700;text-anchor:middle;pointer-events:none;fill:var(--ink)}.rg.on text{fill:var(--on)}
 @media(max-width:800px){.mapgrid{grid-template-columns:1fr}.mp{order:-1}}
+.ms,.mpills{display:none}
+@media(max-width:700px){
+ #hq,#hgo{display:none}
+ .ms{display:block;padding:12px 14px 0;background:#fbf6ea}.ms form{display:flex;gap:8px}
+ .ms input{flex:1;min-width:0;font:inherit;padding:12px 16px;border:1px solid #d9d2bf;border-radius:999px;background:#fff;color:#1d2b26}
+ .ms button{font:inherit;border:0;background:var(--green);color:var(--on);border-radius:999px;padding:0 20px;cursor:pointer}
+ .mpills{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 14px;background:#fbf6ea;scrollbar-width:none}
+ .mpills a{flex:none;background:#fff;border:1px solid #d9d2bf;border-radius:999px;padding:7px 14px;color:#1d2b26;text-decoration:none;font-size:.88rem}
+}
 footer{color:var(--mute);font-size:.8rem;text-align:center;padding:30px 0 40px}
 </style>
 </head>
 <body>
 <nav class="nav"><a class="brand" href="./">ฐานข้อมูลวัสดุธรรมชาติ</a><a href="all.html">วัสดุทั้งหมด</a></nav>
 <section class="bn" id="bn"><img src="banner.jpg" alt="ฐานข้อมูลวัสดุธรรมชาติ"><input id="hq" placeholder="ค้นหาวัสดุธรรมชาติ" aria-label="ค้นหา"><button id="hgo" aria-label="ค้นหา"></button></section>
+<div class="ms"><form id="msf"><input id="hq2" placeholder="ค้นหาวัสดุธรรมชาติ" aria-label="ค้นหา" enterkeyhint="search"><button>ค้นหา</button></form></div>
+<div class="mpills" id="mpills"></div>
 <div class="wrap" id="top">
  <div class="stats" id="stats"><div class="stat big"><b>—</b><span>แหล่งชุมชน/วัตถุดิบ</span></div><div class="stat"><b>—</b><span>วัสดุ</span></div><div class="stat"><b>—</b><span>สาขาอุตสาหกรรม</span></div></div>
 </div>
@@ -60,6 +71,8 @@ $("bn").insertAdjacentHTML("beforeend",TX.map((t,i)=>`<button class="hs" data-b=
 const go=()=>{const q=$("hq").value.trim();location.href="all.html"+(q?"?q="+encodeURIComponent(q):"")};
 $("bn").onclick=e=>{const b=e.target.closest(".hs");if(b)location.href="all.html?b="+encodeURIComponent(BR[+b.dataset.b]);else if(e.target.closest("#hgo"))go()};
 $("hq").onkeydown=e=>{if(e.key=="Enter")go()};
+$("msf").onsubmit=e=>{e.preventDefault();const q=$("hq2").value.trim();location.href="all.html"+(q?"?q="+encodeURIComponent(q):"")};
+$("mpills").innerHTML=BR.map(b=>`<a href="all.html?b=${encodeURIComponent(b)}">${esc(b)}</a>`).join("");
 /* ---- ลูกแก้ว ---- */
 function carousel(M){
  const st=$("stage");let cur=0,timer;

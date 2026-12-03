@@ -29,10 +29,12 @@ ul.ck li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%
 .arr{position:absolute;top:44px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.1rem;z-index:2}
 .tags2{display:flex;flex-wrap:wrap;gap:8px}.tags2 .tag{margin:0;padding:6px 14px;font-size:.9rem}
 .mm svg{width:100%;max-height:300px;display:block}.mm path{fill:var(--chip);stroke:var(--edge);stroke-width:1}.mm .hit path{fill:#7fc785}
-.mini{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
+.row2.one{grid-template-columns:1fr}
+.mini{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:start}
 .pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
 .pgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
-@media(max-width:800px){.hg,.row2{grid-template-columns:1fr}.mini{grid-template-columns:1fr}.mini .mm{max-width:140px}}
+@media(max-width:800px){.hg,.row2{grid-template-columns:1fr}}
+@media(max-width:560px){.mini{grid-template-columns:90px 1fr}.hg{padding-top:22px;padding-bottom:22px}.vt{width:112px}.vt .vp{height:88px}}
 </style>
 </head>
 <body>
@@ -44,16 +46,13 @@ const name=new URLSearchParams(location.search).get("m")||"";
 const BE={fashi:["👕","เครื่องแต่งกายและไลฟ์สไตล์"],furni:["🪑","เฟอร์นิเจอร์และของตกแต่งบ้าน"],packa:["📦","บรรจุภัณฑ์"],jewel:["💎","เครื่องประดับและแอคเซสซอรี"],craft:["🧺","งานหัตถกรรม"],cosme:["💄","เครื่องสำอาง"],other:["♻️","อื่นๆ"]};
 const u=f=>encodeURIComponent(f).replace(/'/g,"%27");
 let M=null,D=null,sel=-1,all=false,shown=false;
-const props=()=>sel>=0?M.varieties[sel].props:M.hl;
 function renderVar(){
  const c=colorOf(M);
  if($("vrow"))$("vrow").innerHTML=M.varieties.map((v,i)=>`<button class="vt${i==sel?" on":""}" data-i="${i}"><div class="vp" style="--bg2:${v.img?`url('images/variety/${u(v.img)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`}"></div>${esc(v.name)}</button>`).join("");
- const p=props();
- if($("ptitle"))$("ptitle").textContent=sel>=0?"คุณสมบัติ: "+M.varieties[sel].name:"คุณสมบัติเด่นของ"+M.name;
- if($("plist"))$("plist").innerHTML=p.length?`<ul class="ck">${p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="mute">${M.varieties.length?"เลือกสายพันธุ์ด้านขวาเพื่อดูคุณสมบัติ":"กำลังรวบรวมข้อมูลคุณสมบัติ"}</p>`;
  const vs=sel>=0?[M.varieties[sel]]:M.varieties,rows=vs.flatMap(v=>v.src.map(r=>({r,v:v.name})));
- const shownRows=all?rows:rows.slice(0,6);
- $("src").innerHTML=rows.length?`<div class="tw"><table><tr><th>ภาค</th><th>จังหวัด</th><th>แหล่งชุมชน/วัตถุดิบ</th><th>ติดต่อ</th></tr>${shownRows.map(x=>`<tr><td>${esc(x.r[0])}</td><td>${esc(x.r[1])}</td><td>${esc(x.r[2])}${sel<0&&M.varieties.length>1?`<div class="meta">${esc(x.v)}</div>`:""}</td><td>${x.r[3]?"📞 "+tel(x.r[3]):"-"}</td></tr>`).join("")}</table></div>${rows.length>6?`<div class="center" style="margin:10px 0 0"><button class="btn" id="more">${all?"ย่อรายการ":"ดูทั้งหมด ("+rows.length+")"}</button></div>`:""}`:`<p class="mute">ยังไม่มีข้อมูลแหล่งชุมชน/วัตถุดิบ — กำลังรวบรวม</p>`;
+ const shownRows=all?rows:rows.slice(0,8);
+ if($("srcT"))$("srcT").textContent=sel>=0?"แหล่งชุมชน/วัตถุดิบ: "+M.varieties[sel].name:"แหล่งชุมชน/วัตถุดิบที่สำคัญ";
+ $("src").innerHTML=rows.length?`<div class="tw"><table class="stbl"><thead><tr><th>ภาค</th><th>จังหวัด</th><th>แหล่งชุมชน/วัตถุดิบ</th><th>ติดต่อ</th></tr></thead><tbody>${shownRows.map(x=>`<tr><td>${esc(x.r[0])}</td><td>${esc(x.r[1])}</td><td>${esc(x.r[2])}${sel<0&&M.varieties.length>1?`<div class="meta">${esc(x.v)}</div>`:""}</td><td>${x.r[3]?tel(x.r[3]):"-"}</td></tr>`).join("")}</tbody></table></div>${rows.length>8?`<div class="center" style="margin:10px 0 0"><button class="btn" id="more">${all?"ย่อรายการ":"ดูทั้งหมด ("+rows.length+")"}</button></div>`:""}`:`<p class="mute">ยังไม่มีข้อมูลแหล่งชุมชน/วัตถุดิบ — กำลังรวบรวม</p>`;
  if($("more"))$("more").onclick=()=>{all=!all;renderVar()};
 }
 function drawMap(){
@@ -63,7 +62,7 @@ function drawMap(){
 function render(d){
  if(d.error){$("app").innerHTML='<div class="wrap" id="e"></div>';showErr($("e"),d.error);$("e").insertAdjacentHTML("beforeend",'<p><a href="all.html">กลับไปดูวัสดุทั้งหมด</a></p>');return}
  const first=!shown;shown=true;D=d;M=d.material;document.title=M.name+" — ฐานข้อมูลวัสดุธรรมชาติ";
- if(first)sel=M.hl.length?-1:M.varieties.findIndex(v=>v.props.length);
+ if(first)sel=-1;
  const brs=Object.keys(d.branches).filter(k=>d.branches[k].includes(M.name));
  const rel=[...new Set(brs.flatMap(k=>d.branches[k]))].filter(x=>x!=M.name&&d.names.includes(x)).slice(0,12);
  const ns=new Set(M.varieties.flatMap(v=>v.src.map(r=>r[1]+"|"+r[2]))).size;
@@ -71,8 +70,8 @@ function render(d){
  const c=colorOf(M);
  let h=`<section class="hero2"><div class="wrap hg"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p><button class="sm" id="cp">คัดลอกลิงก์หน้านี้</button></div><div class="hi" style="--bg2:${M.cover?`url('images/cover/${u(M.cover)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`}">${M.cover?"":`<div class="orb" style="--bg2:${bgOf(M)}"></div>`}</div></div></section><div class="wrap">`;
  if(brs.length)h+=`<div class="bps">${brs.map(b=>{const k=key(b),i=BE[k]||["🌿",""];return `<a class="bp" href="all.html?b=${encodeURIComponent(BR.find(x=>key(x)==k)||b)}"><i>${i[0]}</i><span><b>${esc(b)}</b><small>${i[1]}</small></span></a>`}).join("")}</div>`;
- if(M.varieties.length||M.hl.length)h+=`<div class="row2"><div class="pnl"><h2 id="ptitle"></h2><div id="plist"></div></div><div class="pnl"><h2>สายพันธุ์${esc(M.name)} <span class="meta" style="font-weight:400">คลิกเพื่อดูรายละเอียด</span></h2><div class="vs"><button class="arr" style="left:-8px" id="al" aria-label="ก่อนหน้า">‹</button><div class="vrow" id="vrow"></div><button class="arr" style="right:-8px" id="ar" aria-label="ถัดไป">›</button></div></div></div>`;
- h+=`<div class="row2" style="grid-template-columns:minmax(260px,.9fr) 1.5fr"><div class="pnl"><h2>จังหวัดที่พบวัตถุดิบ</h2>${M.provinces.length?`<div class="mini"><div class="mm" id="mm"></div><div class="tags2">${M.provinces.map(p=>`<a class="tag" href="all.html?p=${encodeURIComponent(p)}">${esc(p)}</a>`).join("")}</div></div>`:`<p class="mute">กำลังรวบรวมข้อมูล</p>`}</div><div class="pnl"><h2>แหล่งชุมชน/วัตถุดิบที่สำคัญ</h2><div id="src"></div></div></div>`;
+ if(M.varieties.length||M.hl.length)h+=`<div class="row2${M.hl.length?"":" one"}">${M.hl.length?`<div class="pnl"><h2>คุณสมบัติของ${esc(M.name)}</h2><ul class="ck">${M.hl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}<div class="pnl"><h2>สายพันธุ์${esc(M.name)} <span class="meta" style="font-weight:400">คลิกเพื่อกรองแหล่งชุมชน</span></h2><div class="vs"><button class="arr" style="left:-8px" id="al" aria-label="ก่อนหน้า">‹</button><div class="vrow" id="vrow"></div><button class="arr" style="right:-8px" id="ar" aria-label="ถัดไป">›</button></div></div></div>`;
+ h+=`<div class="pnl" style="margin-top:18px"><h2>จังหวัดที่พบวัตถุดิบ</h2>${M.provinces.length?`<div class="mini"><div class="mm" id="mm"></div><div class="tags2">${M.provinces.map(p=>`<a class="tag" href="all.html?p=${encodeURIComponent(p)}">${esc(p)}</a>`).join("")}</div></div>`:`<p class="mute">กำลังรวบรวมข้อมูล</p>`}</div><div class="pnl" style="margin-top:18px"><h2 id="srcT">แหล่งชุมชน/วัตถุดิบที่สำคัญ</h2><div id="src"></div></div>`;
  if(M.products.length||(M.images&&M.images.length))h+=`<div class="pnl" style="margin-top:18px"><h2>ตัวอย่างผลิตภัณฑ์จาก${esc(M.name)}</h2>${M.images&&M.images.length?`<div class="pgal">${M.images.map(i=>`<img src="images/${encodeURI(i)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""}<div class="tags2">${M.products.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}</div></div>`;
  if(rel.length)h+=`<div class="pnl" style="margin:18px 0"><h2>วัสดุอื่นในสาขาเดียวกัน</h2><div class="tags2">${rel.map(x=>`<a class="tag" href="material.html?m=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div></div>`;
  $("app").innerHTML=h+"</div>";

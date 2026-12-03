@@ -13,7 +13,7 @@ const cov=f=>"images/cover/"+encodeURIComponent(f).replace(/'/g,"%27");
 const colorOf=m=>COL[m.name]||pal(m.name);
 const bgOf=m=>{const c=colorOf(m);return m.cover?`url('${cov(m.cover)}') center/cover no-repeat`:`conic-gradient(from 20deg,${c[0]},${c[1]},${c[2]},${c[1]},${c[0]})`};
 function prep(R){R.materials.forEach(m=>{m.br=BR.filter(b=>Object.keys(R.branches||{}).some(k=>key(k)==key(b)&&R.branches[k].includes(m.name)));m.g=gOf(m)});return R}
-const tel=c=>/^[0-9+\-\s]{8,15}$/.test(c)?`<a href="tel:${esc(c.replace(/[^0-9+]/g,""))}">${esc(c)}</a>`:esc(c);
+const tel=c=>esc(c).replace(/(\+?\d[\d\s\-]{7,}\d)/g,m=>`<a class="tel" href="tel:${m.replace(/[^\d+]/g,"")}">📞&nbsp;${m.trim().replace(/[ ]/g,"&nbsp;")}</a>`);
 function cardHtml(m){
  const c=colorOf(m),bg=m.cover?`url('${cov(m.cover)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`;
  const sub=m.has?(m.nv?`${m.nv} สายพันธุ์ · ${m.ns} แหล่ง`:`${m.np} ผลิตภัณฑ์`):"กำลังรวบรวมข้อมูล",br=m.br||[];

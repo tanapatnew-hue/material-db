@@ -12,6 +12,8 @@
 .bnr{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 26px;margin:-46px 18px 0;position:relative;box-shadow:0 14px 34px -18px rgba(0,0,0,.35);display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .tcard small{color:var(--mute)}.tcard h1{font-size:clamp(2rem,5vw,3rem);margin:2px 0 6px;line-height:1.15}.tcard p{margin:0;color:var(--mute);max-width:640px}
+.vcount{background:var(--chip);border-radius:16px;padding:10px 20px;text-align:center;line-height:1.25;min-width:120px}.vcount b{display:block;font-size:1.7rem}.vcount span{font-size:.8rem;color:var(--mute)}
+.hero2 .vcount{background:rgba(255,255,255,.14)}.hero2 .vcount span{color:#fff;opacity:.85}
 .hero2{background:linear-gradient(110deg,#183f34,#2f6a55);color:#fff}
 .hg{display:grid;grid-template-columns:1fr minmax(260px,400px);gap:28px;align-items:center;padding-top:30px;padding-bottom:30px}
 .hero2 small{opacity:.8}.hero2 h1{font-size:clamp(2.4rem,6vw,4rem);margin:4px 0 10px;line-height:1.1}.hero2 p{margin:0 0 14px;max-width:560px;opacity:.95;font-size:1.05rem}
@@ -52,8 +54,9 @@ const name=new URLSearchParams(location.search).get("m")||"";
 const BE={fashi:["👕","เครื่องแต่งกายและไลฟ์สไตล์"],furni:["🪑","เฟอร์นิเจอร์และของตกแต่งบ้าน"],packa:["📦","บรรจุภัณฑ์"],jewel:["💎","เครื่องประดับและแอคเซสซอรี"],craft:["🧺","งานหัตถกรรม"],cosme:["💄","เครื่องสำอาง"],other:["♻️","อื่นๆ"]};
 const u=f=>encodeURIComponent(f).replace(/'/g,"%27");
 let M=null,D=null,sel=-1,all=false,shown=false,HERO_FB="";
-function bindCp(){const b=$("cp");if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent="คัดลอกแล้ว ✓"}catch(e){prompt("คัดลอกลิงก์นี้",location.href)}}}
-function swapHero(){const b=$("heroBox");if(b&&HERO_FB){b.innerHTML=HERO_FB;bindCp()}}
+let VC=null;
+function showCount(){const w=$("vcw");if(w&&VC!==null){w.hidden=false;$("vc").textContent=VC}}
+function swapHero(){const b=$("heroBox");if(b&&HERO_FB){b.innerHTML=HERO_FB;showCount()}}
 function renderVar(){
  const c=colorOf(M);
  if($("vrow"))$("vrow").innerHTML=[{name:"ทั้งหมด"}].concat(M.varieties).map((v,i)=>`<button class="vc${i-1==sel?" on":""}" data-i="${i-1}">${esc(v.name)}</button>`).join("");
@@ -76,10 +79,10 @@ function render(d){
  const ns=new Set(M.varieties.flatMap(v=>v.src.map(r=>r[1]+"|"+r[2]))).size;
  const sum=M.desc||(M.has===false?"":`มีข้อมูล ${M.varieties.length} สายพันธุ์ · ${ns} แหล่งชุมชน/วัตถุดิบ · ${M.provinces.length} จังหวัด`);
  const c=colorOf(M);
- const fb=`<section class="hero2"><div class="wrap hg"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p><button class="sm" id="cp">คัดลอกลิงก์หน้านี้</button></div><div class="hi" style="--bg2:${M.cover?`url('images/cover/${u(M.cover)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`}">${M.cover?"":`<div class="orb" style="--bg2:${bgOf(M)}"></div>`}</div></div></section>`;
+ const fb=`<section class="hero2"><div class="wrap hg"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p><div class="vcount" id="vcw" hidden><b id="vc">…</b><span>ครั้งที่เข้าชมหน้านี้</span></div></div><div class="hi" style="--bg2:${M.cover?`url('images/cover/${u(M.cover)}')`:`linear-gradient(135deg,${c[0]},${c[1]})`}">${M.cover?"":`<div class="orb" style="--bg2:${bgOf(M)}"></div>`}</div></div></section>`;
  HERO_FB=fb;
  const bsrc=M.cover?`images/banner/${u(M.cover)}`:"";
- const nb=`<div class="wrap"><div class="bnrw"><img class="bnr" src="${bsrc}" alt="" fetchpriority="high" onerror="swapHero()"></div><div class="tcard"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p></div><button class="sm" id="cp">คัดลอกลิงก์หน้านี้</button></div></div>`;
+ const nb=`<div class="wrap"><div class="bnrw"><img class="bnr" src="${bsrc}" alt="" fetchpriority="high" onerror="swapHero()"></div><div class="tcard"><div><small>ฐานข้อมูลวัสดุธรรมชาติ · ${esc(gOf(M))}</small><h1>${esc(M.name)}</h1><p>${esc(sum||"กำลังรวบรวมข้อมูลวัสดุนี้")}</p></div><div class="vcount" id="vcw" hidden><b id="vc">…</b><span>ครั้งที่เข้าชมหน้านี้</span></div></div></div>`;
  let h=`<div id="heroBox">${bsrc?nb:fb}</div><div class="wrap">`;
  if(brs.length)h+=`<div class="bps">${brs.map(b=>{const k=key(b),i=BE[k]||["🌿",""];return `<a class="bp" href="all.html?b=${encodeURIComponent(BR.find(x=>key(x)==k)||b)}"><i>${i[0]}</i><span><b>${esc(b)}</b><small>${i[1]}</small></span></a>`}).join("")}</div>`;
  const showV=M.varieties.length>1;
@@ -90,7 +93,7 @@ function render(d){
  $("app").innerHTML=h+"</div>";
  if($("vrow"))$("vrow").onclick=e=>{const b=e.target.closest(".vc");if(!b)return;sel=+b.dataset.i;all=false;renderVar()};
  renderVar();
- bindCp();
+ showCount();if(GC_OK&&!VC)visitCount(pagePath()).then(c=>{VC=c;showCount()});
  if(window.TH_MAP)drawMap();else{const s=document.createElement("script");s.src="thmap.js";s.onload=drawMap;document.head.appendChild(s)}
 }
 swr("action=material&m="+encodeURIComponent(name),render).catch(e=>{if(!shown){$("app").innerHTML='<div class="wrap" id="e"></div>';showErr($("e"),"โหลดข้อมูลไม่ได้: "+e.message)}});

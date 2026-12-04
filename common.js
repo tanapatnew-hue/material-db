@@ -36,5 +36,16 @@ const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>
 function mount(el,html,quick){el.innerHTML=html;el.querySelectorAll(".rv").forEach(x=>{if(quick||!io||REDUCED){x.classList.add("in");x.querySelectorAll("[data-count]").forEach(n=>countUp(n,true))}else io.observe(x)})}
 const showErr=(el,msg)=>{el.insertAdjacentHTML("afterbegin",`<div class="err">${esc(msg)}</div>`)};
 /* สถิติผู้เข้าชม (GoatCounter: ไม่ใช้คุกกี้) — ทำงานเมื่อใส่ GC ใน config.js */
-(function(){const g=(window.APP_CONFIG||{}).GC;if(!g||!/^[a-z0-9-]+$/i.test(g))return;
- const s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://"+g+".goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)})();
+const GCODE=((window.APP_CONFIG||{}).GC||"").trim();
+const GC_OK=/^[a-z0-9-]+$/i.test(GCODE);
+/* path ที่ใช้นับ: หน้าวัสดุ/หน้าภาคแยกตามชื่อ ส่วนหน้าอื่นนับรวมหน้าเดียว (ไม่แยกตามตัวกรอง) */
+function pagePath(){const f=location.pathname.split("/").pop(),q=new URLSearchParams(location.search);
+ if(f=="material.html")return location.pathname+"?m="+encodeURIComponent(q.get("m")||"");
+ if(f=="region.html")return location.pathname+"?r="+encodeURIComponent(q.get("r")||"");
+ return location.pathname}
+/* อ่านจำนวนผู้เข้าชมของ path (ต้องเปิด "Allow adding visitor counts on your website" ใน GoatCounter) คืน null ถ้าอ่านไม่ได้ */
+async function visitCount(path){if(!GC_OK)return null;
+ try{const r=await fetch("https://"+GCODE+".goatcounter.com/counter/"+encodeURIComponent(path)+".json");
+  if(r.status==404)return "0";if(!r.ok)return null;const j=await r.json();return j.count==null?null:String(j.count)}catch(e){return null}}
+(function(){if(!GC_OK)return;window.goatcounter={path:pagePath};
+ const s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://"+GCODE+".goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)})();
